@@ -55,9 +55,9 @@ check_batches() {
       if [[ ! "$status" =~ ^(APPROVED|DECLINED|FLAGGED)$ ]]; then
         fail "$file:$line_no invalid status '$status'"
       fi
-      if [[ ! "$amount" =~ ^[0-9]+$ ]]; then
-        fail "$file:$line_no invalid amount '$amount'"
-      fi
+      if [[ ! "$amount" =~ ^[0-9]+$ ]] || (( amount <= 0 )); then
+  fail "$file:$line_no invalid amount '$amount'"
+fi
     done < "$file"
   done
 }
